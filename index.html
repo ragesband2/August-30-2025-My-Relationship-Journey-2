@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Relationship Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #d32f2f;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #f44336;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+
+        .ex-entry {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ex-entry:hover {
+            transform: scale(1.02);
+        }
+
+        .image-container {
+            position: relative;
+            display: inline-block;
+            margin-right: 15px;
+        }
+
+        .ex-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #f44336;
+            transition: filter 2s ease;
+        }
+
+        .details-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background-color: #e8f5e8;
+            border-left: 5px solid #4caf50;
+            border-radius: 5px;
+        }
+
+        .voice-button {
+            background-color: #ff9800;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+
+        .voice-button:hover {
+            background-color: #f57c00;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            33% { filter: hue-rotate(120deg) saturate(150%); }
+            66% { filter: hue-rotate(240deg) saturate(200%); }
+            100% { filter: hue-rotate(360deg) saturate(100%); }
+        }
+
+        .animate-text {
+            animation: colorShift 2s infinite;
+        }
+
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>My Relationship Journey</h1>
+        
+        <div class="table-container">
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ex Name</th>
+                        <th>Relationship Period</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="ex-entry" data-ex="1">
+                        <td>1st Ex</td>
+                        <td>Senior High Grade 9</td>
+                        <td>2015-2016</td>
+                        <td>Bipolar/Bisexual</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="2">
+                        <td>2nd Ex</td>
+                        <td>LPU College</td>
+                        <td>2017-2018</td>
+                        <td>Self Love Focus</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="3">
+                        <td>3rd Ex</td>
+                        <td>Intramuros</td>
+                        <td>2018-2019</td>
+                        <td>Third Party Issues</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="4">
+                        <td>4th Ex</td>
+                        <td>Lavandera</td>
+                        <td>2019-2020</td>
+                        <td>50/50 Risk</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="5">
+                        <td>5th Ex</td>
+                        <td>Alfonso Whiskey</td>
+                        <td>2020-2021</td>
+                        <td>Closed Door</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="6">
+                        <td>6th Ex</td>
+                        <td>Freedom Wall</td>
+                        <td>2021-2022</td>
+                        <td>Bully Experience</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="7">
+                        <td>7th Ex</td>
+                        <td>Z-Axis (Party)</td>
+                        <td>2022-2023</td>
+                        <td>Bigamy/Polygamy</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="8">
+                        <td>8th Ex</td>
+                        <td>Thyroid Cancer Era</td>
+                        <td>2023-2024</td>
+                        <td>Health Challenge</td>
+                        <td>Click for details</td>
+                    </tr>
+                    <tr class="ex-entry" data-ex="9">
+                        <td>9th Ex</td>
+                        <td>Z-Axis (Final)</td>
+                        <td>2024-Present</td>
+                            <td>Moving On</td>
+                        <td>Click for details</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="detailsPanel" class="details-panel"></div>
+    </div>
+
+    <script>
+        const exData = {
+            1: {
+                name: "Senior High Grade 9",
+                period: "2015-2016",
+                status: "Bipolar/Bisexual",
+                description: "First serious relationship during high school. Emotional rollercoaster due to mental health challenges.",
+                image: "https://picsum.photos/seed/ex1/150/150.jpg",
+                voiceText: "My first love during grade 9. It was intense but challenging due to emotional volatility."
+            },
+            2: {
+                name: "LPU College",
+                period: "2017-2018",
+                status: "Self Love Focus",
+                description: "College relationship focused on self-discovery rather than commitment.",
+                image: "https://picsum.photos/seed/ex2/150/150.jpg",
+                voiceText: "College relationship where she prioritized self-growth over our connection."
+            },
+            3: {
+                name: "Intramuros",
+                period: "2018-2019",
+                status: "Third Party Issues",
+                description: "Complicated by existing commitments and third party involvement.",
+                image: "https://picsum.photos/seed/ex3/150/150.jpg",
+                voiceText: "Relationship in Intramuros that ended because she wasn't ready to commit fully."
+            },
+            4: {
+                name: "Lavandera",
+                period: "2019-2020",
+                status: "50/50 Risk",
+                description: "High-risk relationship due to distance and life circumstances.",
+                image: "https://picsum.photos/seed/ex4/150/150.jpg",
+                voiceText: "The Lavandera experience - beautiful but ultimately too risky for a lasting connection."
+            },
+            5: {
+                name: "Alfonso Whiskey",
+                period: "2020-2021",
+                status: "Closed Door",
+                description: "Abrupt ending when I confessed my feelings.",
+                image: "https://picsum.photos/seed/ex5/150/150.jpg",
+                voiceText: "Whiskey confession led to a sudden door closing - harsh lesson in timing."
+            },
+            6: {
+                name: "Freedom Wall",
+                period: "2021-2022",
+                status: "Bully Experience",
+                description: "Public humiliation when her true relationship status was revealed.",
+                image: "https://picsum.photos/seed/ex6/150/150.jpg",
+                voiceText: "Freedom Wall experience taught me about public betrayal and moving forward."
+            },
+            7: {
+                name: "Z-Axis (Party)",
+                period: "2022-2023",
+                status: "Bigamy/Polygamy",
+                description: "Complex relationship involving multiple partners and commitments.",
+                image: "https://picsum.photos/seed/ex7/150/150.jpg",
+                voiceText: "The Z-Axis era brought complexity with multiple relationships simultaneously."
+            },
+            8: {
+                name: "Thyroid Cancer Era",
+                period: "2023-2024",
+                status: "Health Challenge",
+                description: "Relationship during health crisis that ultimately didn't work out.",
+                image: "https://picsum.photos/seed/ex8/150/150.jpg",
+                voiceText: "Thyroid cancer period showed me who truly cared during difficult times."
+            },
+            9: {
+                name: "Z-Axis (Final)",
+                period: "2024-Present",
+                status: "Moving On",
+                description: "Current phase focusing on healing and finding genuine connections.",
+                image: "https://picsum.photos/seed/ex9/150/150.jpg",
+                voiceText: "Finally moving forward after years of heartbreak, learning to love again properly."
+            }
+        };
+
+        document.querySelectorAll('.ex-entry').forEach(entry => {
+            entry.addEventListener('click', function() {
+                const exNumber = this.getAttribute('data-ex');
+                showDetails(exNumber);
+            });
+        });
+
+        function showDetails(exNumber) {
+            const data = exData[exNumber];
+            const panel = document.getElementById('detailsPanel');
+            
+            panel.innerHTML = `
+                <h3>${data.name} (${data.period})</h3>
+                <p><strong>Status:</strong> ${data.status}</p>
+                <p>${data.description}</p>
+                <img src="${data.image}" alt="${data.name}" class="ex-image animate-text glow-effect">
+                <button class="voice-button" onclick="speakText('${data.voiceText}')">Listen to Story</button>
+            `;
+            
+            panel.style.display = 'block';
+            
+            // Reset animations
+            setTimeout(() => {
+                const img = panel.querySelector('.ex-image');
+                img.classList.remove('animate-text', 'glow-effect');
+                void img.offsetWidth; // Trigger reflow
+                img.classList.add('animate-text', 'glow-effect');
+            }, 10);
+        }
+
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Sorry, your browser doesn't support voice synthesis.");
+            }
+        }
+
+        // Initialize with first ex details
+        showDetails(1);
+    </script>
+</body>
+</html>
